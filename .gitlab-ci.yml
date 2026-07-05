@@ -20,32 +20,33 @@ before_script:
 
 lint-job:
   stage: lint
+  tags:
+    - students
   script:
-    - echo "Running isort..."
+    - pip install flake8 isort black
     - isort --check-only --diff app/ tests/
-    - echo "Running black..."
     - black --check --diff app/ tests/
-    - echo "Running flake8..."
     - flake8 app/ tests/
   rules:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_COMMIT_BRANCH == "master"
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
 test-job:
   stage: test
+  tags:
+    - students
   script:
-    - echo "Running pytest..."
+    - pip install pytest-cov
     - pytest tests/ -v --disable-warnings --cov=app --cov-report=term --cov-report=xml
   rules:
     - if: $CI_MERGE_REQUEST_ID
     - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "develop"
+    - if: $CI_COMMIT_BRANCH == "master"
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
   coverage: '/TOTAL.*\s+(\d+\.\d+%)/'
   artifacts:
-    when: always
     paths:
       - coverage.xml
     reports:
