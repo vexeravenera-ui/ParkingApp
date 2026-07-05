@@ -1,0 +1,60 @@
+[tool.black]
+line-length = 88
+target-version = ['py312']
+extend-exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+disallow_untyped_defs = false
+exclude = [
+    "app/",
+    "tests/",
+    ".venv/",
+    "venv/",
+    "run.py",
+]
+follow_imports = "skip"
+allow_untyped_globals = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "parking: Tests for parking entry and exit operations",
+]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short --disable-warnings"
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "tests/*",
+    "*/__init__.py",
+    "run.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if __name__ == .__main__.:",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
